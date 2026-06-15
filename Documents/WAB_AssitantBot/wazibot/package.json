@@ -1,0 +1,14 @@
+{
+  "name": "wazibot",
+  "version": "1.0.0",
+  "description": "SaaS WhatsApp pour commerces locaux africains",
+  "scripts": {
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm run dev",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "seed": "curl -X POST http://localhost:4000/api/autoreplies/seed"
+  },
+  "keywords": ["whatsapp", "saas", "afrique", "commerce", "chatbot"],
+  "author": "WaziBot",
+  "license": "MIT"
+}

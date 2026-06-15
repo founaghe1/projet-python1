@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────────────────────────── */
+:root {
+  --bg:           #f5f5f0;
+  --surface:      #ffffff;
+  --surface-2:    #f8f8f8;
+  --border:       #e8e8e8;
+  --border-soft:  #f2f2f2;
+  --text-1:       #111111;
+  --text-2:       #555555;
+  --text-3:       #888888;
+  --text-4:       #aaaaaa;
+  --feed-bg:           #ece5dd;
+  --date-sep-bg:       #d9d0c8;
+  --conv-selected-bg:  #f0f9f4;
+}
+
+[data-theme="dark"] {
+  --bg:           #0d1117;
+  --surface:      #161b22;
+  --surface-2:    #1c2128;
+  --border:       #30363d;
+  --border-soft:  #21262d;
+  --text-1:       #e6edf3;
+  --text-2:       #8b949e;
+  --text-3:       #6e7681;
+  --text-4:       #484f58;
+  --feed-bg:           #0d1117;
+  --date-sep-bg:       #21262d;
+  --conv-selected-bg:  #0a2218;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text-1);
+  }
+}
+
+/* ─── Dark mode: inputs & textareas ─────────────────────────────────────── */
+[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: var(--surface-2) !important;
+  color:            var(--text-1)    !important;
+  border-color:     var(--border)    !important;
+}
+
+/* ─── Auth page : inputs avec leurs propres couleurs (vert clair) ────────── */
+[data-theme="dark"] .auth-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  background-color: rgba(255,255,255,0.15) !important;
+  color:            #ffffff               !important;
+  border-color:     rgba(255,255,255,0.25) !important;
+  font-size:        1rem                  !important;
+  font-weight:      500                   !important;
+}
+[data-theme="dark"] .auth-page input:hover {
+  background-color: rgba(255,255,255,0.20) !important;
+  border-color:     rgba(255,255,255,0.40) !important;
+}
+[data-theme="dark"] .auth-page input:focus {
+  background-color: rgba(255,255,255,0.25) !important;
+  border-color:     rgba(52,211,153,0.70)  !important;
+  color:            #ffffff               !important;
+}
+[data-theme="dark"] .auth-page input::placeholder {
+  color:       rgba(255,255,255,0.40) !important;
+  font-weight: 400                    !important;
+}
+
+/* ─── Dark mode: table headers ──────────────────────────────────────────── */
+[data-theme="dark"] th {
+  background: var(--surface-2) !important;
+  color:      var(--text-3)    !important;
+  border-color: var(--border)  !important;
+}
+
+/* ─── Dark mode: table row borders ──────────────────────────────────────── */
+[data-theme="dark"] tr {
+  border-color: var(--border-soft) !important;
+}
+
+/* ─── Dark mode: scrollbar ───────────────────────────────────────────────── */
+[data-theme="dark"] ::-webkit-scrollbar { width: 6px; height: 6px; }
+[data-theme="dark"] ::-webkit-scrollbar-track  { background: var(--surface); }
+[data-theme="dark"] ::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 3px; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: var(--text-4); }
+
+/* ─── Transition douce ───────────────────────────────────────────────────── */
+body, .theme-transition * {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+
+@layer utilities {
+  .animation-delay-150 { animation-delay: 150ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+}
+
+/* ─── Hover carte universel ──────────────────────────────────────────────── */
+.card-hover {
+  transition:
+    transform       0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow      0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 0.2s ease,
+    border-color     0.2s ease,
+    color            0.15s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.10);
+}
+[data-theme="dark"] .card-hover:hover {
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+}
+
+/* ─── Zoom image universel (transition seule, trigger via group-hover) ─── */
+.img-zoom {
+  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── Bannière overview — shimmer sur texte bienvenue ────────────────────── */
+@keyframes shimmerSweep {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes welcomeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-4px); }
+}
+
+.welcome-shimmer {
+  display: inline-block;
+  will-change: transform;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.45) 0%,
+    rgba(255,255,255,1)    45%,
+    rgba(255,255,255,0.45) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerSweep 2.8s linear infinite,
+             welcomeFloat  3.2s ease-in-out infinite;
+}
+
+/* ─── WaziBot Logo Animations ────────────────────────────────────────────── */
+
+@keyframes wazibotFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-6px) scale(1.018); }
+}
+
+@keyframes wazibotGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(37,211,102,0.35), 0 0 22px rgba(37,211,102,0.15), 0 4px 12px rgba(0,0,0,0.5); }
+  50%       { box-shadow: 0 0 28px rgba(37,211,102,0.95), 0 0 55px rgba(37,211,102,0.55), 0 0 80px rgba(37,211,102,0.25); }
+}
+
+@keyframes wazibotShimmer {
+  0%   { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateX(340%) skewX(-18deg); opacity: 0; }
+}
+
+.wazibot-logo-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  animation: wazibotFloat 3.6s ease-in-out infinite;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+  filter: brightness(0.9) saturate(0.95);
+  will-change: transform;
+}
+
+/* Shimmer — span enfant clipé par overflow:hidden */
+.wazibot-shimmer {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.25) 50%,
+    transparent 100%
+  );
+  animation: wazibotShimmer 5s ease-in-out infinite;
+  animation-delay: 1.8s;
+  pointer-events: none;
+}
+
+/* Dark mode : float + filtre lumineux uniquement */
+.wazibot-logo-dark {
+  filter: brightness(1.15) saturate(1.2) drop-shadow(0 0 8px rgba(37,211,102,0.6)) !important;
+}
